@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Frassanito Surf Point – Richiesta informazioni</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      max-width: 500px;
+      margin: auto;
+    }
+    h2 {
+      text-align: center;
+    }
+    p {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    input, select, textarea, button {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      font-size: 16px;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+    button {
+      background-color: #000;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+<h2>🌊 Frassanito Surf Point</h2>
+<p>
+  <strong>Richiedi informazioni</strong><br>
+  Compila il modulo e inviaci la tua richiesta su WhatsApp 💬
+</p>
+
+<input id="nome" placeholder="Nome e Cognome" required>
+
+<select id="disciplina">
+  <option value="">Disciplina di interesse</option>
+  <option>Kitesurf</option>
+  <option>SUP</option>
+  <option>Windsurf</option>
+  <option>Windfoil</option>
+</select>
+
+<select id="tipo">
+  <option value="">Tipo di richiesta</option>
+  <option>Lezioni</option>
+  <option>Noleggio</option>
+  <option>Storage</option>
+  <option>Esperienze</option>
+</select>
+
+<select id="livello">
+  <option value="">Livello</option>
+  <option>Principiante</option>
+  <option>Intermedio</option>
+  <option>Avanzato</option>
+</select>
+
+<textarea id="dettagli" placeholder="Dettagli aggiuntivi (opzionale)"></textarea>
+
+<button onclick="sendWhatsApp()">Invia richiesta su WhatsApp</button>
+
+<script>
+function sendWhatsApp() {
+  const phone = "393518433774";
+
+  const nome = document.getElementById("nome").value;
+  const disciplina = document.getElementById("disciplina").value;
+  const tipo = document.getElementById("tipo").value;
+  const livello = document.getElementById("livello").value;
+  const dettagli = document.getElementById("dettagli").value;
+
+  const message =
+    "Ciao 👋%0A" +
+    "Richiesta informazioni – Frassanito Surf Point%0A%0A" +
+    "Nome: " + nome + "%0A" +
+    "Disciplina: " + disciplina + "%0A" +
+    "Richiesta: " + tipo + "%0A" +
+    "Livello: " + livello + "%0A" +
+    "Dettagli: " + dettagli + "%0A%0A" +
+    "Messaggio inviato tramite RIDESK";
+
+  window.location.href = "https://wa.me/" + phone + "?text=" + message;
+}
+</script>
+
+</body>
+</html>
